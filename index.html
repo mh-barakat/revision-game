@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grammar & Vocabulary Challenge - Units 1-4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#EEF3FB;color:#111827}
+.top{background:linear-gradient(135deg,#F59E0B,#EAB308 30%,#1D4ED8 80%,#1E3A8A);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.top-in{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}.logo .g{width:42px;height:42px;border-radius:50%;background:#fff;color:#1D4ED8;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
+.logo h1{margin:0;font-size:21px;line-height:1.1}.logo p{margin:2px 0 0;font-size:12px;opacity:.95}
+.topbtns{display:flex;gap:8px;flex-wrap:wrap}
+.topbtns button{width:auto;padding:9px 12px;border-radius:10px;border:0;font-weight:800;cursor:pointer;font-size:13px;background:rgba(255,255,255,.22);color:#fff}
+.topbtns button.amber{background:#F59E0B;color:#1E3A8A}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.card{background:#fff;border:1px solid #DCE6F5;border-radius:20px;padding:22px;box-shadow:0 8px 24px rgba(13,58,140,.07)}
+.hero{background:linear-gradient(135deg,#F59E0B,#EAB308 30%,#1D4ED8 80%,#1E3A8A);color:#fff;border-radius:16px;padding:20px;display:flex;gap:16px;align-items:center}
+.hero .big{font-size:54px;font-weight:900;line-height:1}.hero h2{margin:0;font-size:24px}.hero p{margin:6px 0 0;opacity:.95}
+label{font-weight:800;display:block;margin:14px 0 7px;color:#1E3A8A}
+input,select,textarea{width:100%;font-family:Arial;font-size:16px;padding:13px 14px;border:2px solid #FDE68A;border-radius:12px;background:#FFFBEB;outline:none}
+button{font-family:Arial;font-size:16px;padding:13px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:800;background:#1D4ED8;color:#fff;box-shadow:0 3px 0 #1E3A8A;width:100%}
+button:active{transform:translateY(2px);box-shadow:none}button:disabled{background:#A9C2EC;box-shadow:none}
+.btn2{background:#fff;color:#1D4ED8;border:2px solid #1D4ED8;box-shadow:none}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1}
+table.vocab{width:100%;border-collapse:collapse;margin:8px 0 16px;background:#fff;border-radius:12px;overflow:hidden}
+table.vocab th{background:#1E3A8A;color:#fff;padding:11px;text-align:left;font-size:14px}
+table.vocab td{padding:11px;border-bottom:1px solid #FDE68A;vertical-align:top}
+table.vocab tr:nth-child(even) td{background:#FFFBEB}
+table.vocab td:first-child{font-weight:900;color:#1E3A8A}
+.main{display:flex;gap:16px;align-items:flex-start}.board-wrap{flex:1}.side{width:300px;flex-shrink:0}
+@media(max-width:860px){.main{flex-direction:column}.side{width:100%}}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:14px}
+@media(max-width:860px){.board{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.board{grid-template-columns:repeat(2,1fr)}}
+.sq{background:#fff;border:2px solid #DCE6F5;border-radius:18px;padding:12px 10px;min-height:150px;cursor:pointer;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05);position:relative;width:100%}
+.sq:hover{transform:translateY(-2px)}.sq.done{background:#FEF9C3;border-color:#15803d}
+.sq.current{border-color:#1D4ED8;box-shadow:0 0 0 4px #FDE68A;background:#FEF08A}
+.sq .num{position:absolute;top:8px;left:10px;font-weight:900;color:#5B6B82;font-size:14px}
+.sq .icon{font-size:30px;display:block;margin:14px 0 6px}
+.sq .unit{font-weight:900;font-size:13px;line-height:1.25}
+.u1{color:#1D4ED8}.u2{color:#15803D}.u3{color:#B45309}.u4{color:#7C3AED}
+.sq small{display:block;color:#5B6B82;margin-top:6px;font-size:12px}
+.sq .tag{display:inline-block;background:#F3E8FF;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;margin-top:8px;color:#7C3AED}
+.sq .pin{font-size:22px;display:block;margin-top:4px}
+.progress{height:12px;background:#E1E9F5;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#F59E0B,#1D4ED8)}
+.opt button{background:#FFFBEB;color:#111827;border:2px solid #FDE68A;text-align:left;box-shadow:none;margin:8px 0}
+.opt button.correct{background:#DCFCE7;border-color:#15803D}.opt button.wrong{background:#FEE2E2;border-color:#B91C1C}
+.ar{color:#78716C}.ok{color:#15803D;font-weight:800}.bad{color:#B91C1C;font-weight:800}
+.badge{display:inline-block;background:#FFCC00;border-radius:999px;padding:5px 10px;margin:2px;font-weight:800;font-size:13px}
+.side-card{background:#fff;border:1px solid #DCE6F5;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.side-card h3{margin:0 0 10px}.score-box{background:#F8FAFF;border-radius:14px;padding:14px}
+</style></head><body>
+<div class="top"><div class="top-in"><div class="logo"><div class="g">G</div><div><h1>Grammar &amp; Vocabulary Challenge</h1><p>Units 1–4 • Grade 10 • Solo &nbsp;•&nbsp; اعداد الأستاذ : محمد بركات</p></div></div><div class="topbtns"><button onclick="location.reload()">🏠 Home</button><button onclick="showHelp()">📖 Instructions</button><button class="amber" id="hintTopBtn">💡 Hint −3</button><button id="soundBtn">🔊</button><button onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">⛶</button><button onclick="location.reload()">↺ Reset</button></div></div></div>
+<div class="wrap">
+<div id="home" class="card">
+<div class="hero"><div class="big">31</div><div><h2>Your Journey to the Viral Post!</h2><p>31 squares + Final • Answer, earn points, write sentences. أجب، اجمع نقاط، واكتب جملاً.</p></div></div>
+<div class="row" style="margin-top:16px"><div><label>Your Name / اسمك</label><input id="name" placeholder="Type your name"></div><div><label>Class / الفصل</label><select id="classSelect"><option value="" disabled selected>— اختر الفصل / Choose your class —</option><option>أول ثانوي 1</option><option>أول ثانوي 2</option><option>أول ثانوي 3</option><option>أول ثانوي 4</option></select></div></div>
+<p id="chosen" style="font-weight:800;color:#1E3A8A"></p><p id="err" class="bad"></p><button id="startBtn" disabled>Start / ابدأ ▶</button>
+<div id="helpBox" style="display:none;margin-top:14px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:14px"><b>How to play:</b> Correct +10 • No Hint +2 • Streak 3 +5 • Hint −3 • Writing +5 • Double ×2 • Bonus +10 • Level = 1 + Score ÷ 30 • If 70% or more: الأستاذ يهنئك على نتيجتك 🎉</div>
+
+<h2 style="color:#1E3A8A;margin:28px 0 4px;font-size:24px">Key Vocabulary — Bold Words / الكلمات الأساسية</h2>
+<p style="color:#78716C;margin:0 0 16px">In tables — Word | Meaning | Arabic &nbsp;•&nbsp; في جداول — الكلمة | المعنى | بالعربي</p>
+
+<div style="border:1px solid #FDE68A;border-radius:18px;overflow:hidden;margin-bottom:16px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.05)">
+<div style="background:#1D4ED8;color:#fff;padding:14px 18px;font-weight:900;font-size:17px">Unit 1 — Egypt's Heritage <span style="font-weight:400;opacity:.9;font-size:14px">• Past Continuous + Past Simple</span></div>
+<table class="vocab" style="margin:0"><tr><th>Word</th><th>Meaning</th><th>بالعربي</th></tr><tr><td><b>heritage</b></td><td>history, traditions and values passed down</td><td dir="rtl" style="text-align:right">تراث</td></tr><tr><td><b>civilization</b></td><td>great and lasting achievements of a society</td><td dir="rtl" style="text-align:right">حضارة</td></tr><tr><td><b>monuments</b></td><td>historical buildings of importance</td><td dir="rtl" style="text-align:right">معالم</td></tr><tr><td><b>inspire</b></td><td>something that motivates and encourages others</td><td dir="rtl" style="text-align:right">يلهم</td></tr></table>
+</div>
+
+<div style="border:1px solid #FDE68A;border-radius:18px;overflow:hidden;margin-bottom:16px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.05)">
+<div style="background:#15803D;color:#fff;padding:14px 18px;font-weight:900;font-size:17px">Unit 2 — Hands Help, Hearts Care <span style="font-weight:400;opacity:.9;font-size:14px">• should / shouldn't / must / mustn't / don't have to</span></div>
+<table class="vocab" style="margin:0"><tr><th>Word</th><th>Meaning</th><th>بالعربي</th></tr><tr><td><b>volunteer</b></td><td>a person who works without pay to help others</td><td dir="rtl" style="text-align:right">متطوع</td></tr><tr><td><b>obligation</b></td><td>something you must do</td><td dir="rtl" style="text-align:right">التزام</td></tr><tr><td><b>community</b></td><td>people who live in the same area</td><td dir="rtl" style="text-align:right">مجتمع</td></tr><tr><td><b>rescue</b></td><td>to save someone from danger</td><td dir="rtl" style="text-align:right">ينقذ</td></tr><tr><td><b>emergency</b></td><td>a sudden, dangerous situation</td><td dir="rtl" style="text-align:right">طوارئ</td></tr></table>
+</div>
+
+<div style="border:1px solid #FDE68A;border-radius:18px;overflow:hidden;margin-bottom:16px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.05)">
+<div style="background:#B45309;color:#fff;padding:14px 18px;font-weight:900;font-size:17px">Unit 3 — Truth VS Lies <span style="font-weight:400;opacity:.9;font-size:14px">• Conditionals Zero, 1, 2</span></div>
+<table class="vocab" style="margin:0"><tr><th>Word</th><th>Meaning</th><th>بالعربي</th></tr><tr><td><b>deceive</b></td><td>to trick someone</td><td dir="rtl" style="text-align:right">يخدع</td></tr><tr><td><b>reputation</b></td><td>what people think of you</td><td dir="rtl" style="text-align:right">سمعة</td></tr><tr><td><b>rumor</b></td><td>a story that may not be true, passed from person to person</td><td dir="rtl" style="text-align:right">إشاعة</td></tr><tr><td><b>misinformation</b></td><td>information meant to make people believe something false</td><td dir="rtl" style="text-align:right">معلومات مضللة</td></tr><tr><td><b>awareness</b></td><td>the state of knowing and understanding what is happening around you</td><td dir="rtl" style="text-align:right">الوعي</td></tr></table>
+</div>
+
+<div style="border:1px solid #FDE68A;border-radius:18px;overflow:hidden;margin-bottom:16px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.05)">
+<div style="background:#7C3AED;color:#fff;padding:14px 18px;font-weight:900;font-size:17px">Unit 4 — Save and Shine <span style="font-weight:400;opacity:.9;font-size:14px">• Verbs + to + Infinitive / Gerund (V+ing)</span></div>
+<table class="vocab" style="margin:0"><tr><th>Word</th><th>Meaning</th><th>بالعربي</th></tr><tr><td><b>sustainable</b></td><td>able to continue without causing damage to the environment</td><td dir="rtl" style="text-align:right">مستدام</td></tr><tr><td><b>renewable</b></td><td>something that can be replaced naturally</td><td dir="rtl" style="text-align:right">متجدد</td></tr><tr><td><b>eco-friendly</b></td><td>not harmful to the environment</td><td dir="rtl" style="text-align:right">صديق للبيئة</td></tr><tr><td><b>depletion</b></td><td>reduction in the number or amount of something</td><td dir="rtl" style="text-align:right">استنزاف</td></tr></table>
+</div>
+
+<div style="border:1px solid #FDE68A;border-radius:18px;overflow:hidden;margin-bottom:8px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.05)">
+<div style="background:linear-gradient(135deg,#F59E0B,#EAB308 35%,#1D4ED8 85%,#1E3A8A);color:#fff;padding:14px 18px;font-weight:900;font-size:17px">Definitions Review / مراجعة التعريفات</div>
+<table class="vocab" style="margin:0"><tr><th>Word</th><th>Definition</th><th>بالعربي</th></tr><tr><td><b>heritage</b></td><td>history, traditions and values passed down</td><td dir="rtl" style="text-align:right">تراث</td></tr><tr><td><b>civilization</b></td><td>great and lasting achievements of a society</td><td dir="rtl" style="text-align:right">حضارة</td></tr><tr><td><b>monuments</b></td><td>historical buildings of importance</td><td dir="rtl" style="text-align:right">معالم</td></tr><tr><td><b>volunteer</b></td><td>a person who works without pay to help others</td><td dir="rtl" style="text-align:right">متطوع</td></tr><tr><td><b>obligation</b></td><td>something you must do</td><td dir="rtl" style="text-align:right">التزام</td></tr><tr><td><b>community</b></td><td>people who live in same area</td><td dir="rtl" style="text-align:right">مجتمع</td></tr><tr><td><b>deceive</b></td><td>to trick someone</td><td dir="rtl" style="text-align:right">يخدع</td></tr><tr><td><b>rumor</b></td><td>a story that may not be true, passed from person to person</td><td dir="rtl" style="text-align:right">إشاعة</td></tr><tr><td><b>misinformation</b></td><td>information meant to make people believe something false</td><td dir="rtl" style="text-align:right">معلومات مضللة</td></tr><tr><td><b>sustainable</b></td><td>able to continue without causing damage to environment</td><td dir="rtl" style="text-align:right">مستدام</td></tr><tr><td><b>renewable</b></td><td>something that can be replaced naturally</td><td dir="rtl" style="text-align:right">متجدد</td></tr><tr><td><b>eco-friendly</b></td><td>not harmful to environment</td><td dir="rtl" style="text-align:right">صديق للبيئة</td></tr><tr><td><b>depletion</b></td><td>reduction in number or amount</td><td dir="rtl" style="text-align:right">استنزاف</td></tr></table>
+</div>
+
+</div>
+<div id="game" style="display:none">
+<h1 id="boardTitle" style="font-size:34px;margin:0 0 6px">The Board</h1>
+<p>Tap your next square: <b id="nextSq">square 1</b> • <span class="ar">دورك الآن</span></p>
+<p id="unitOrderLine" style="font-weight:900;color:#1E3A8A"></p>
+<div class="main"><div class="board-wrap"><div id="board" class="board"></div></div>
+<aside class="side">
+<div class="side-card"><h3>🏆 Your progress</h3><div class="score-box"><b id="player2" style="font-size:20px"></b><p id="playerCls" style="color:#78716C;margin:4px 0 10px"></p><p><b>Score <span id="score">0</span></b> &nbsp; <b>Level <span id="lvl">1</span></b> &nbsp; <b>Squares <span id="sqCount">0/31</span></b></p><div class="progress"><i id="prog" style="width:0%"></i></div><p>🏅 Badges: <span id="badges">0</span> • Streak: <span id="streak">0</span></p></div></div>
+<div class="side-card" style="background:#FFFBEB"><h3>Scoring</h3><p>Correct +10 • No hint +2 • Streak 3 +5 • Q7 ×2 • Q14 +10 • Writing Q15, Q19, Q23, Q31 +5</p><p class="ar" style="text-align:right">التلميح -3 نقاط</p><button class="btn2" onclick="showResults()">🏆 See results</button></div>
+</aside></div></div>
+
+<div id="qcard" class="card" style="display:none"><h2 id="qtitle"></h2><p id="qtext"></p><div id="opts" class="opt"></div>
+<div id="writeBox" style="display:none"><label>Write a sentence using the word / اكتب جملة باستخدام الكلمة</label><textarea id="sentence" rows="3" placeholder="Write your sentence here..."></textarea><button id="sendSentence" style="margin-top:10px">Check my sentence / تحقق</button></div>
+<button id="hintBtn" class="btn2" style="margin-top:12px">Hint / تلميح (−3)</button><p id="feedback"></p><button id="continueBtn" style="display:none">Continue / تابع ▶</button></div>
+
+<div id="final" class="card" style="display:none"><h2>🎉 You reached the Viral Post!</h2><p id="finalText"></p><p id="congrats" style="font-size:20px;font-weight:900;color:#1E3A8A"></p><p>اعداد الأستاذ : محمد بركات</p><button onclick="location.reload()">Play Again / العب مرة أخرى</button></div>
+</div>
+<script>
+// ---- AUDIO like the online version (WebAudio, no files needed) ----
+let soundOn=true, audioCtx=null;
+function beep(freq,dur,type,vol,when){ if(!soundOn) return; try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); let o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type=type||"sine"; o.frequency.value=freq; g.gain.value=vol||0.18; o.connect(g); g.connect(audioCtx.destination); let t=audioCtx.currentTime+(when||0); o.start(t); o.stop(t+dur); }catch(e){} }
+function sClick(){ beep(600,0.08,"sine",0.12); }
+function sCorrect(){ beep(523,0.12,"sine",0.2); beep(659,0.12,"sine",0.2,0.12); beep(784,0.2,"sine",0.22,0.24); }
+function sWrong(){ beep(200,0.25,"sawtooth",0.12); }
+function sWrite(){ beep(784,0.15,"sine",0.2); beep(1046,0.25,"sine",0.2,0.15); }
+function sWin(){ [523,659,784,1046].forEach((f,i)=>beep(f,0.25,"sine",0.2,i*0.18)); }
+document.getElementById("soundBtn").onclick=function(){ soundOn=!soundOn; this.textContent=soundOn?"🔊":"🔇"; if(soundOn) sClick(); };
+function showHelp(){ let b=document.getElementById("helpBox"); if(b) b.style.display=b.style.display==="none"?"block":"none"; else alert("Correct +10 • No Hint +2 • Streak 3 +5 • Hint -3 • Writing +5"); }
+
+const Q=[
+{q:"Unit 1 — While I ___ home, I saw a shooting star.",o:["was walking","walk","walked"],a:0,e:"Past Continuous long action + Past Simple short. / ماضٍ مستمر + ماضٍ بسيط."},
+{q:"Unit 1 — They ___ football when it started to rain.",o:["play","were playing","played"],a:1,e:"Past Continuous for long action interrupted. / ماضٍ مستمر قُطع بماضٍ بسيط."},
+{q:"Unit 1 — I ___ a book when the doorbell rang.",o:["read","was reading","reads"],a:1,e:"was reading + rang. / كنت أقرأ عندما رن الجرس."},
+{q:"Unit 1 — BOLD: heritage means...",o:["new buildings","history, traditions and values passed down","food"],a:1,e:"heritage = history, traditions, values passed down / تراث."},
+{q:"Unit 1 — BOLD: monuments are...",o:["historical buildings of importance","small shops","rivers"],a:0,e:"monuments = historical buildings of importance / معالم."},
+{q:"Unit 1 — REVIEW 1: Our ancestors worked with vision and determination. They had...",o:["poor eyesight","clear goals and strong will","no goals"],a:1,e:"determination = strong will + clear goals / عزيمة."},
+{q:"Unit 1 — DEFINITION: civilization =",o:["a small village","great and lasting achievements of a society","a river"],a:1,e:"civilization = great achievements of a society / حضارة."},
+{q:"Unit 2 — You ___ wear a helmet when riding a motorbike. It's the law.",o:["should","shouldn't","must"],a:2,e:"must = rules / law. / يجب - قانون."},
+{q:"Unit 2 — You ___ eat so much sugar. It's not healthy.",o:["shouldn't","must","have to"],a:0,e:"shouldn't = advice not to do. / نصيحة بعدم الفعل."},
+{q:"Unit 2 — Drivers ___ use phones while driving.",o:["should","mustn't","have to"],a:1,e:"mustn't = prohibition. / ممنوع."},
+{q:"Unit 2 — BOLD: volunteer is...",o:["a person who works without pay to help others","a paid worker","a driver"],a:0,e:"volunteer = works without pay / متطوع."},
+{q:"Unit 2 — BOLD: obligation means...",o:["a game","something you must do","a holiday"],a:1,e:"obligation = something you must do / التزام."},
+{q:"Unit 2 — REVIEW 1: She showed courage when she ___ him from the fire.",o:["pretend","reserved","rescued"],a:2,e:"rescued = saved from danger / أنقذ."},
+{q:"Unit 2 — DEFINITION: community =",o:["one person","people who live in same area or have something in common","a building"],a:1,e:"community = people in same area / مجتمع."},
+{q:"Unit 3 — If you mix red and blue, you ___ purple. (Zero)",o:["get","will get","would get"],a:0,e:"Zero: If + Present Simple, Present Simple / حقيقة عامة."},
+{q:"Unit 3 — If it rains tomorrow, we ___ stay at home. (1st)",o:["will","would","stay"],a:0,e:"1st: If + Present Simple, will + inf / احتمال حقيقي."},
+{q:"Unit 3 — If I had more free time, I ___ learn Spanish. (2nd)",o:["will","would","learn"],a:1,e:"2nd: If + Past Simple, would + inf / حلم مستحيل."},
+{q:"Unit 3 — BOLD: deceive means...",o:["to help","to trick someone","to teach"],a:1,e:"deceive = to trick / يخدع."},
+{q:"Unit 3 — BOLD: reputation means...",o:["how people see you","a car","a school"],a:0,e:"reputation = what people think of you / سمعة."},
+{q:"Unit 3 — REVIEW 1: If she ___ harder, she will pass.",o:["study","studied","studies"],a:2,e:"1st Conditional: If + Present Simple. / الشرط الأول."},
+{q:"Unit 3 — DEFINITION: rumor =",o:["a true fact","a story that may not be true, passed from person to person","a book"],a:1,e:"rumor = story may not be true / إشاعة."},
+{q:"Unit 4 — She enjoys ___ novels.",o:["to read","reading","read"],a:1,e:"enjoy + Gerund V-ing. / enjoy + فعل + ing."},
+{q:"Unit 4 — He promised ___ me with the project.",o:["helping","to help","help"],a:1,e:"promise + to + infinitive. / promise + to + مصدر."},
+{q:"Unit 4 — They avoid ___ junk food.",o:["eating","to eat","eat"],a:0,e:"avoid + Gerund. / avoid + فعل + ing."},
+{q:"Unit 4 — BOLD: sustainable means...",o:["expensive","able to continue without causing damage to environment","fast"],a:1,e:"sustainable = without harming environment / مستدام."},
+{q:"Unit 4 — BOLD: renewable means...",o:["cannot be replaced","something that can be replaced naturally","harmful"],a:1,e:"renewable = can be replaced naturally / متجدد."},
+{q:"Unit 4 — REVIEW: She decided ___ abroad after graduation.",o:["going","to go","goes"],a:1,e:"decide + to + infinitive. / decide + to + مصدر."},
+{q:"Unit 4 — DEFINITION: misinformation =",o:["true news","information meant to make people believe something false","a game"],a:1,e:"misinformation = false information / معلومات مضللة."}
+];
+const UNIT_NAMES={1:"Unit 1 • Egypt's Heritage",2:"Unit 2 • Hands Help, Hearts Care",3:"Unit 3 • Truth VS Lies",4:"Unit 4 • Save and Shine"};
+const UNIT_CLASS={1:"u1",2:"u2",3:"u3",4:"u4"};
+const UNIT_ICON={1:"🌱",2:"🤝",3:"⚖️",4:"🌱"};
+// Build shuffled units + shuffled questions inside each unit, fresh every Start
+let items=[], idx=0, score=0, streak=0, correct=0, badgesCount=0, name="", cls="", hintUsed=false, answered=false, unitOrder=[];
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); let t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function buildItems(){
+  unitOrder=shuffle([1,2,3,4].slice());
+  items=[];
+  const groups={1:Q.slice(0,7),2:Q.slice(7,14),3:Q.slice(14,21),4:Q.slice(21,28)};
+  unitOrder.forEach(u=>{
+    let qs=shuffle(groups[u].slice());
+    qs.forEach(q=>items.push({type:"q",q:q,unit:u}));
+    if(u===2) items.push({type:"write",w:{word:"volunteer",model:"I want to volunteer to help my community."},unit:u});
+    if(u===3) items.push({type:"write",w:{word:"rumor",model:"Don't believe every rumor you hear."},unit:u});
+    if(u===4) items.push({type:"write",w:{word:"sustainable",model:"We need a sustainable future."},unit:u});
+  });
+  let pos=items.findIndex(it=>it.type==="write"&&it.w.word==="rumor");
+  if(pos>=0) items.splice(pos+1,0,{type:"write",w:{word:"deceive",model:"Don't deceive your friends."},unit:3});
+  items=items.slice(0,31);
+}
+const $=id=>document.getElementById(id);
+$("classSelect").addEventListener("change",e=>{cls=e.target.value; $("chosen").textContent=cls?("الفصل المختار: "+cls):""; check();});
+$("name").addEventListener("input",e=>{name=e.target.value.trim(); check();});
+function check(){ $("startBtn").disabled=!(name&&cls); $("err").textContent=""; }
+$("startBtn").onclick=()=>{ if(!name||!cls){$("err").textContent="من فضلك اكتب اسمك واختر الفصل / Please enter name and choose class"; return;} sClick(); buildItems(); $("home").style.display="none"; $("game").style.display="block"; $("boardTitle").textContent="The Board — "+name+"'s turn"; $("player2").textContent=name; $("playerCls").textContent=cls; $("unitOrderLine").textContent="Unit order this game: "+unitOrder.map(u=>"Unit "+u).join(" → "); render(); };
+function render(){ $("score").textContent=score; $("lvl").textContent=1+Math.floor(score/30); $("streak").textContent=streak; $("badges").textContent=badgesCount; $("sqCount").textContent=idx+"/"+items.length; $("prog").style.width=Math.round(idx/items.length*100)+"%"; $("nextSq").textContent="square "+(idx+1);
+let b=$("board"); b.innerHTML=""; items.forEach((it,i)=>{ let d=document.createElement("button"); d.className="sq"+(i<idx?" done":"")+(i===idx?" current":"");
+let icon = it.type==="write" ? "✍️" : UNIT_ICON[it.unit]||"🌱";
+let label = it.type==="write" ? "Writing +5" : ((it.q.q||"").includes("BOLD")||(it.q.q||"").includes("DEFINITION")||(it.q.q||"").includes("REVIEW") ? "Vocabulary" : "Grammar");
+if(it.type==="write") label="Writing";
+d.innerHTML="<span class='num'>"+(i+1)+"</span><span class='icon'>"+icon+"</span><span class='unit "+(UNIT_CLASS[it.unit]||"")+"'>"+UNIT_NAMES[it.unit]+"</span><small>"+label+"</small>"+(it.type==="write"?"<span class='tag'>✍️ Writing +5</span>":"")+(i===idx?"<span class='pin'>📍</span>":"");
+d.onclick=()=>{ if(i!==idx) return; sClick(); openQ(); }; b.appendChild(d); });
+let f=document.createElement("button"); f.className="sq"; f.innerHTML="<span class='num'>🏁</span><span class='icon'>📱</span><span class='unit'>Final</span><small>Viral Post</small>"; f.onclick=()=>{ if(idx>=items.length) showFinal(); }; b.appendChild(f); }
+function openQ(){ let it=items[idx]; answered=false; hintUsed=false; $("qcard").style.display="block"; $("game").style.display="none"; $("feedback").textContent=""; $("continueBtn").style.display="none";
+if(it.type==="write"){ $("qtitle").textContent="✍️ Writing Challenge"; $("qtext").innerHTML="Write a sentence using the word <b>"+it.w.word+"</b><br><span class='ar'>اكتب جملة باستخدام كلمة "+it.w.word+"</span>"; $("opts").innerHTML=""; $("writeBox").style.display="block"; $("hintBtn").style.display="none"; }
+else{ $("qtitle").textContent="Question "+(idx+1)+" of "+items.length; $("qtext").innerHTML=it.q.q; $("writeBox").style.display="none"; $("hintBtn").style.display="block"; let o=$("opts"); o.innerHTML=""; it.q.o.forEach((txt,j)=>{ let btn=document.createElement("button"); btn.textContent=txt; btn.onclick=()=>answer(j); o.appendChild(btn); }); }
+window.scrollTo(0,0); }
+function answer(j){ if(answered) return; answered=true; let it=items[idx]; let opts=document.querySelectorAll("#opts button"); opts.forEach((b,k)=>{ if(k===it.q.a) b.classList.add("correct"); else if(k===j) b.classList.add("wrong"); b.disabled=true; }); if(j===it.q.a){ sCorrect(); let pts=10+(hintUsed?0:2); score+=pts; streak++; correct++; if(streak%3===0){score+=5; badgesCount++;} $("feedback").innerHTML="<span class='ok'>✅ Correct! +"+pts+" points</span><br>"+it.q.e; } else { sWrong(); streak=0; $("feedback").innerHTML="<span class='bad'>❌ Not correct.</span><br>"+it.q.e; } $("continueBtn").style.display="block"; }
+$("sendSentence").onclick=()=>{ let s=$("sentence").value.trim(); let it=items[idx]; let ok=s.length>=8 && s.toLowerCase().includes(it.w.word.toLowerCase()); if(ok){ sWrite(); score+=5; streak++; $("feedback").innerHTML="<span class='ok'>✅ Great sentence! +5 points</span><br>Model: "+it.w.model; } else { sWrong(); streak=0; $("feedback").innerHTML="<span class='bad'>Try again — write 8+ letters and include the word.</span><br>Model: "+it.w.model; } $("continueBtn").style.display="block"; };
+function doHint(){ if(answered) return; hintUsed=true; score=Math.max(0,score-3); let it=items[idx]; let opts=document.querySelectorAll("#opts button"); let wrong=[]; opts.forEach((b,k)=>{ if(k!==it.q.a) wrong.push(b); }); if(wrong.length) wrong[0].style.opacity=.35; $("feedback").textContent="Hint: one wrong option is faded. -3 points."; sClick(); }
+$("hintBtn").onclick=doHint; $("hintTopBtn").onclick=doHint;
+$("continueBtn").onclick=()=>{ sClick(); $("qcard").style.display="none"; $("game").style.display="block"; idx++; if(idx>=items.length) showFinal(); else render(); };
+function showResults(){ showFinal(); }
+function showFinal(){ sWin(); $("game").style.display="none"; $("qcard").style.display="none"; $("final").style.display="block"; let pct=items.length?Math.round((correct/items.length)*100):0; $("finalText").textContent=name+" | "+cls+" — Score: "+score+" | Correct: "+correct+" / "+items.length+" ("+pct+"%)"; $("congrats").textContent=pct>=70?"الأستاذ يهنئك على نتيجتك 🎉":"Keep practising — you can do it!"; }
+</script></body></html>
