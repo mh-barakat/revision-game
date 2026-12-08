@@ -48,12 +48,12 @@ table.vocab td:first-child{font-weight:900;color:#1E3A8A}
 .side-card{background:#fff;border:1px solid #DCE6F5;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
 .side-card h3{margin:0 0 10px}.score-box{background:#F8FAFF;border-radius:14px;padding:14px}
 </style></head><body>
-<div class="top"><div class="top-in"><div class="logo"><div class="g">G</div><div><h1>Grammar &amp; Vocabulary Challenge</h1><p>Units 1–4 • Grade 10 • Solo &nbsp;•&nbsp; اعداد الأستاذ : محمد بركات</p></div></div><div class="topbtns"><button onclick="location.reload()">🏠 Home</button><button onclick="showHelp()">📖 Instructions</button><button class="amber" id="hintTopBtn">💡 Hint −3</button><button id="soundBtn">🔊</button><button onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">⛶</button><button onclick="location.reload()">↺ Reset</button></div></div></div>
+<div class="top"><div class="top-in"><div class="logo"><div class="g">G</div><div><h1>Grammar &amp; Vocabulary Challenge</h1><p>Units 1–4 • Grade 10 • Solo &nbsp;•&nbsp; اعداد الأستاذ : محمد بركات</p></div></div><div class="topbtns"><button onclick="location.reload()">🏠 Home</button><button onclick="openTeacherBoard()" style="background:#EAB308;color:#1E3A8A">👨‍🏫 Teacher Board</button><button onclick="showHelp()">📖 Instructions</button><button class="amber" id="hintTopBtn">💡 Hint −3</button><button id="soundBtn">🔊</button><button onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">⛶</button><button onclick="location.reload()">↺ Reset</button></div></div></div>
 <div class="wrap">
 <div id="home" class="card">
 <div class="hero"><div class="big">31</div><div><h2>Your Journey to the Viral Post!</h2><p>31 squares + Final • Answer, earn points, write sentences. أجب، اجمع نقاط، واكتب جملاً.</p></div></div>
 <div class="row" style="margin-top:16px"><div><label>Your Name / اسمك</label><input id="name" placeholder="Type your name"></div><div><label>Class / الفصل</label><select id="classSelect"><option value="" disabled selected>— اختر الفصل / Choose your class —</option><option>أول ثانوي 1</option><option>أول ثانوي 2</option><option>أول ثانوي 3</option><option>أول ثانوي 4</option></select></div></div>
-<p id="chosen" style="font-weight:800;color:#1E3A8A"></p><p id="err" class="bad"></p><button id="startBtn" disabled>Start / ابدأ ▶</button>
+<p id="chosen" style="font-weight:800;color:#1E3A8A"></p><p id="err" class="bad"></p><button id="startBtn" disabled>Start / ابدأ ▶</button><button onclick="openTeacherBoard()" style="background:#EAB308;color:#1E3A8A;margin-top:10px">👨‍🏫 Teacher Board / لوحة المعلم</button><p style="font-size:13px;color:#78716C;text-align:center;margin:6px 0 0">For teacher only — password required. للمعلم فقط.</p>
 <div id="helpBox" style="display:none;margin-top:14px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:14px"><b>How to play:</b> Correct +10 • No Hint +2 • Streak 3 +5 • Hint −3 • Writing +5 • Double ×2 • Bonus +10 • Level = 1 + Score ÷ 30 • If 70% or more: الأستاذ يهنئك على نتيجتك 🎉</div>
 <h3 style="color:#1E3A8A">Key Vocabulary — Bold Words</h3>
 <h3 style="color:#1D4ED8">Unit 1 — Egypt's Heritage • Past Continuous + Past Simple</h3>
@@ -110,6 +110,21 @@ table.vocab td:first-child{font-weight:900;color:#1E3A8A}
 
 </div>
 
+
+<div id="teacherBoard" class="card" style="display:none;position:fixed;top:5%;left:50%;transform:translateX(-50%);width:92%;max-width:640px;max-height:85vh;overflow:auto;z-index:1000;box-shadow:0 20px 60px rgba(0,0,0,.35)">
+<h2 style="margin:0 0 6px">👨‍🏫 Teacher Board / لوحة المعلم</h2>
+<p style="color:#78716C;margin:0 0 12px">GitHub version — results go to your Google Sheet. This board shows results saved on THIS device (for testing) + link to your Sheet.</p>
+<div id="teacherLogin"><label>Password / كلمة المرور</label><input id="teacherPass" type="password" placeholder="Enter password"><p id="teacherErr" class="bad"></p><button onclick="checkTeacherPass()">Open Board / افتح اللوحة</button></div>
+<div id="teacherContent" style="display:none">
+<p><b>Google Sheet (all students):</b> Open your Sheet named <b>Game Results</b> — every finish sends one row there. If SHEET_URL is still PASTE-YOUR-EXEC-URL-HERE, paste your /exec URL in the file first.</p>
+<h3>Results on this device (for testing)</h3><p id="teacherCount"></p><div id="teacherList"></div>
+<button onclick="clearTeacherResults()" class="btn2">Clear this-device results</button>
+<button onclick="closeTeacherBoard()" style="margin-top:10px">Close / إغلاق</button>
+</div>
+<button onclick="closeTeacherBoard()" style="margin-top:10px;background:#fff;color:#1D4ED8;border:2px solid #1D4ED8;box-shadow:none">Close / إغلاق</button>
+</div>
+<div id="teacherOverlay" onclick="closeTeacherBoard()" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:999"></div>
+
 <div id="game" style="display:none">
 <h1 id="boardTitle" style="font-size:34px;margin:0 0 6px">The Board</h1>
 <p>Tap your next square: <b id="nextSq">square 1</b> • <span class="ar">دورك الآن</span></p>
@@ -124,7 +139,7 @@ table.vocab td:first-child{font-weight:900;color:#1E3A8A}
 <div id="writeBox" style="display:none"><label>Write a sentence using the word / اكتب جملة باستخدام الكلمة</label><textarea id="sentence" rows="3" placeholder="Write your sentence here..."></textarea><button id="sendSentence" style="margin-top:10px">Check my sentence / تحقق</button></div>
 <button id="hintBtn" class="btn2" style="margin-top:12px">Hint / تلميح (−3)</button><p id="feedback"></p><button id="continueBtn" style="display:none">Continue / تابع ▶</button></div>
 
-<canvas id="confetti" width="1000" height="400" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999"></canvas><div id="final" class="card" style="display:none"><h2>🎉 You reached the Viral Post!</h2><div id="starsBig" style="font-size:52px;letter-spacing:8px;margin:10px 0"></div><div id="trophyBig" style="font-size:72px"></div><div id="celebrationMsg" style="font-size:22px;font-weight:900;color:#1E3A8A"></div><p id="finalText"></p><p id="sheetMsg" style="font-size:14px;color:#5b6b82;font-weight:700"></p><div id="badgesFinal" style="margin:10px 0"></div><p id="sheetMsg" style="font-size:14px;color:#5b6b82;font-weight:700"></p><p id="congrats" style="font-size:20px;font-weight:900;color:#1E3A8A"></p><p>اعداد الأستاذ : محمد بركات</p><button onclick="location.reload()">Play Again / العب مرة أخرى</button><p style="font-size:13px;color:#78716C;margin-top:12px">Teacher test: open your Google Sheet to see the result row.<br>To connect: open this file, find <b>SHEET_URL</b>, paste your /exec URL, save, re-upload to GitHub.</p></div>
+<canvas id="confetti" width="1000" height="400" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999"></canvas><div id="final" class="card" style="display:none"><h2>🎉 You reached the Viral Post!</h2><div id="starsBig" style="font-size:52px;letter-spacing:8px;margin:10px 0"></div><div id="trophyBig" style="font-size:72px"></div><div id="celebrationMsg" style="font-size:22px;font-weight:900;color:#1E3A8A"></div><p id="finalText"></p><p id="sheetMsg" style="font-size:14px;color:#5b6b82;font-weight:700"></p><div id="badgesFinal" style="margin:10px 0"></div><p id="sheetMsg" style="font-size:14px;color:#5b6b82;font-weight:700"></p><div id="mistakesBox" style="text-align:left;margin:16px 0"></div><p id="congrats" style="font-size:20px;font-weight:900;color:#1E3A8A"></p><p>اعداد الأستاذ : محمد بركات</p><button onclick="location.reload()">Play Again / العب مرة أخرى</button><p style="font-size:13px;color:#78716C;margin-top:12px">Teacher test: open your Google Sheet to see the result row.<br>To connect: open this file, find <b>SHEET_URL</b>, paste your /exec URL, save, re-upload to GitHub.</p></div>
 </div>
 <script>
 // ---- AUDIO like the online version (WebAudio, no files needed) ----
@@ -172,7 +187,7 @@ const UNIT_NAMES={1:"Unit 1 • Egypt's Heritage",2:"Unit 2 • Hands Help, Hear
 const UNIT_CLASS={1:"u1",2:"u2",3:"u3",4:"u4"};
 const UNIT_ICON={1:"🌱",2:"🤝",3:"⚖️",4:"🌱"};
 // Build shuffled units + shuffled questions inside each unit, fresh every Start
-let items=[], idx=0, score=0, streak=0, correct=0, badgesCount=0, name="", cls="", hintUsed=false, answered=false, unitOrder=[];
+let wrongAnswers=[], items=[], idx=0, score=0, streak=0, correct=0, badgesCount=0, name="", cls="", hintUsed=false, answered=false, unitOrder=[];
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); let t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 function buildItems(){
   unitOrder=shuffle([1,2,3,4].slice());
@@ -206,7 +221,7 @@ function openQ(){ let it=items[idx]; answered=false; hintUsed=false; $("qcard").
 if(it.type==="write"){ $("qtitle").textContent="✍️ Writing Challenge"; $("qtext").innerHTML="Write a sentence using the word <b>"+it.w.word+"</b><br><span class='ar'>اكتب جملة باستخدام كلمة "+it.w.word+"</span>"; $("opts").innerHTML=""; $("writeBox").style.display="block"; $("hintBtn").style.display="none"; }
 else{ $("qtitle").textContent="Question "+(idx+1)+" of "+items.length; $("qtext").innerHTML=it.q.q; $("writeBox").style.display="none"; $("hintBtn").style.display="block"; let o=$("opts"); o.innerHTML=""; it.q.o.forEach((txt,j)=>{ let btn=document.createElement("button"); btn.textContent=txt; btn.onclick=()=>answer(j); o.appendChild(btn); }); }
 window.scrollTo(0,0); }
-function answer(j){ if(answered) return; answered=true; let it=items[idx]; let opts=document.querySelectorAll("#opts button"); opts.forEach((b,k)=>{ if(k===it.q.a) b.classList.add("correct"); else if(k===j) b.classList.add("wrong"); b.disabled=true; }); if(j===it.q.a){ sCorrect(); let pts=10+(hintUsed?0:2); score+=pts; streak++; correct++; if(streak%3===0){score+=5; badgesCount++;} $("feedback").innerHTML="<span class='ok'>✅ Correct! +"+pts+" points</span><br>"+it.q.e; } else { sWrong(); streak=0; $("feedback").innerHTML="<span class='bad'>❌ Not correct.</span><br>"+it.q.e; } $("continueBtn").style.display="block"; }
+function answer(j){ if(answered) return; answered=true; let it=items[idx]; let opts=document.querySelectorAll("#opts button"); opts.forEach((b,k)=>{ if(k===it.q.a) b.classList.add("correct"); else if(k===j) b.classList.add("wrong"); b.disabled=true; }); if(j===it.q.a){ sCorrect(); let pts=10+(hintUsed?0:2); score+=pts; streak++; correct++; if(streak%3===0){score+=5; badgesCount++;} $("feedback").innerHTML="<span class='ok'>✅ Correct! +"+pts+" points</span><br>"+it.q.e; } else { sWrong(); streak=0; wrongAnswers.push({q:it.q.q, chosen:it.q.o[j], correct:it.q.o[it.q.a], exp:it.q.e}); $("feedback").innerHTML="<span class='bad'>❌ Not correct.</span><br>"+it.q.e; } $("continueBtn").style.display="block"; }
 $("sendSentence").onclick=()=>{ let s=$("sentence").value.trim(); let it=items[idx]; let ok=s.length>=8 && s.toLowerCase().includes(it.w.word.toLowerCase()); if(ok){ sWrite(); score+=5; streak++; $("feedback").innerHTML="<span class='ok'>✅ Great sentence! +5 points</span><br>Model: "+it.w.model; } else { sWrong(); streak=0; $("feedback").innerHTML="<span class='bad'>Try again — write 8+ letters and include the word.</span><br>Model: "+it.w.model; } $("continueBtn").style.display="block"; };
 function doHint(){ if(answered) return; hintUsed=true; score=Math.max(0,score-3); let it=items[idx]; let opts=document.querySelectorAll("#opts button"); let wrong=[]; opts.forEach((b,k)=>{ if(k!==it.q.a) wrong.push(b); }); if(wrong.length) wrong[0].style.opacity=.35; $("feedback").textContent="Hint: one wrong option is faded. -3 points."; sClick(); }
 $("hintBtn").onclick=doHint; $("hintTopBtn").onclick=doHint;
@@ -215,7 +230,7 @@ function showResults(){ showFinal(); }
 
 // ===== GOOGLE SHEET - TESTING =====
 // 1) Create Sheet, 2) Apps Script doPost, 3) Deploy as Anyone, 4) Paste your /exec URL below
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbyvkMyCNZAmiPzQA22hWq1BRJK8zHf7_mO3SMX5M3rndEi-iJZ0a3QFuRFFUm_yINTZ/exec";
+const SHEET_URL = "PASTE-YOUR-EXEC-URL-HERE";
 let sheetStatus = "";
 function sendToSheet(){
   if(!SHEET_URL || SHEET_URL.indexOf("PASTE")>=0){ sheetStatus="Sheet not connected yet - paste your /exec URL in SHEET_URL"; return; }
@@ -229,7 +244,28 @@ function sendToSheet(){
   }catch(e){ sheetStatus="⚠️ Sheet error: "+e; }
 }
 
+
+function openTeacherBoard(){ document.getElementById("teacherBoard").style.display="block"; document.getElementById("teacherOverlay").style.display="block"; document.getElementById("teacherLogin").style.display="block"; document.getElementById("teacherContent").style.display="none"; }
+function closeTeacherBoard(){ document.getElementById("teacherBoard").style.display="none"; document.getElementById("teacherOverlay").style.display="none"; }
+function checkTeacherPass(){ let v=document.getElementById("teacherPass").value; if(v==="1812"){ document.getElementById("teacherLogin").style.display="none"; document.getElementById("teacherContent").style.display="block"; renderTeacherResults(); } else { document.getElementById("teacherErr").textContent="Wrong password / كلمة خاطئة"; } }
+function getSavedResults(){ try{ return JSON.parse(localStorage.getItem("game_results_github")||"[]"); }catch(e){ return []; } }
+function renderTeacherResults(){ let arr=getSavedResults(); document.getElementById("teacherCount").textContent="Total on this device: "+arr.length; let html=""; if(!arr.length) html="<p>No results on this device yet. Play a full game to test.</p>"; else { html="<table class='vocab'><tr><th>Name</th><th>Class</th><th>Score</th><th>Correct</th><th>Date</th></tr>"; arr.slice().reverse().forEach(r=>{ html+="<tr><td>"+r.name+"</td><td>"+r.className+"</td><td>"+r.score+"</td><td>"+r.correct+"/"+r.total+"</td><td>"+r.date+"</td></tr>"; }); html+="</table>"; } document.getElementById("teacherList").innerHTML=html; }
+function clearTeacherResults(){ if(confirm("Clear all results on this device?")){ localStorage.removeItem("game_results_github"); renderTeacherResults(); } }
+
 function showFinal(){ sWin(); sendToSheet();
+  try{ let arr=getSavedResults(); arr.push({name:name, className:cls, score:score, correct:correct, total:items.length, date:new Date().toLocaleString()}); localStorage.setItem("game_results_github", JSON.stringify(arr)); }catch(e){}
+  try{
+    let mb=document.getElementById("mistakesBox");
+    if(mb){
+      if(!wrongAnswers.length){ mb.innerHTML="<h3 style='color:#15803D;text-align:center'>✅ Perfect! No mistakes! / ممتاز! لا أخطاء!</h3>"; }
+      else {
+        let h="<h3 style='color:#B91C1C;text-align:center'>❌ Your Mistakes / أخطاؤك ("+wrongAnswers.length+")</h3><p style='text-align:center;color:#78716C'>Review them — راجع أخطاءك:</p>";
+        wrongAnswers.forEach((w,i)=>{ h+="<div style='background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:12px;margin:8px 0;text-align:left'><b>"+(i+1)+". "+w.q+"</b><br><span style='color:#B91C1C'>✗ Your answer: "+w.chosen+"</span><br><span style='color:#15803D'>✓ Correct: "+w.correct+"</span><br><span style='color:#5B6B82'>💡 "+w.exp+"</span></div>"; });
+        mb.innerHTML=h;
+      }
+    }
+  }catch(e){}
+
   let _pct = items.length?Math.round((correct/items.length)*100):0;
   let _stars = _pct>=90?5 : _pct>=70?4 : _pct>=50?3 : _pct>=30?2 : 1;
   try{ document.getElementById("starsBig").textContent = "★".repeat(_stars) + "☆".repeat(5-_stars); }catch(e){}
